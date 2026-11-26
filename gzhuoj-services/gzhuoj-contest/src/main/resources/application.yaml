@@ -1,0 +1,27 @@
+#server:
+#  port: 8009
+spring:
+  application:
+    name: gzhuoj-contest-service
+  profiles:
+    active: dev
+#    active: prd
+Contest:
+  max-file-num: 10
+RegContest:
+  max-gen-team: 500
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:**/mapper/*.xml
+
+gzhuoj:
+  jwt:
+    location: classpath:gzhuoj.jks
+    alias: gzhuoj
+    password: gzhuoj
+    tokenTTL: 30m
+  judge:
+    server-name: gzhuoj-judge-service
+  go-url:
+    url: http://8.138.4.17:8080
