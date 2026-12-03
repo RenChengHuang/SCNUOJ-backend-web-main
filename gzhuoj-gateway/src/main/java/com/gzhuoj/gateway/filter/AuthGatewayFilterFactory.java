@@ -54,16 +54,23 @@ public class AuthGatewayFilterFactory extends AbstractGatewayFilterFactory<Objec
                 try{
                     claims = jwtTool.parseToken(token);
                 }catch(UnauthorizedException e){
-                    e.printStackTrace();
+
                     ServerHttpResponse response = exchange.getResponse();
                     response.setStatusCode(HttpStatus.UNAUTHORIZED);
                     return response.setComplete();
                 }
-                // TODO  传递用户信息到下游服务中
+                String path = request.getPath().pathWithinApplication().value();
+                String role = String.valueOf(claims.get("role"));
+                if (!java.util.Set.of("1", "2").contains(role) && !canAccess(path, request.getMethod().name(), role)) {
+                    exchange.getResponse().setStatusCode(HttpStatus.FORBIDDEN);
+                    return exchange.getResponse().setComplete();
+                }
+                // Replace identity headers with claims verified by this gateway.
                 Map<String, Object> finalClaims = claims;
                 ServerHttpRequest mutatedRequest = exchange.getRequest().mutate()
                         .headers(httpHeaders -> {
-                            finalClaims.forEach((key, value) -> httpHeaders.add(key, value.toString()));
+                            httpHeaders.set("userId", String.valueOf(finalClaims.get("userId")));
+                            httpHeaders.set("role", role);
                         })
                         .build();
                 ServerWebExchange ex = exchange.mutate()
@@ -73,6 +80,25 @@ public class AuthGatewayFilterFactory extends AbstractGatewayFilterFactory<Objec
             }
         };
     }
+    private boolean canAccess(String path, String method, String role) {
+        return switch (method + " " + path) {
+            case "POST /api/gzhuoj-contest/contest/list", "POST /api/gzhuoj-contest/board/show", "POST /api/gzhuoj-contest/coach",
+                 "POST /api/gzhuoj-contest/regular/contest/problems",
+                 "POST /api/gzhuoj-contest/regular/contest/problem/basic-calculation",
+                 "GET /api/gzhuoj-contest/contest/query/basic-contest-info-for-user",
+                 "GET /api/gzhuoj-contest/get/problem/content",
+                 "GET /api/gzhuoj-contest/regular/contest/submissions",
+                 "GET /api/gzhuoj-contest/regular/contest/options/language",
+                 "GET /api/gzhuoj-contest/regular/contest/options/problem",
+                 "GET /api/gzhuoj-contest/regular/contest/logout",
+                 "GET /api/gzhuoj-user/user/userinfo",
+                 "PUT /api/gzhuoj-user/user/update" -> true;
+            case "POST /api/gzhuoj-contest/submit", "GET /api/gzhuoj-contest/attempts",
+                 "GET /api/gzhuoj-contest/board/events", "GET /api/gzhuoj-contest/attempt" -> "0".equals(role) || "3".equals(role);
+            default -> false;
+        };
+    }
+
     private boolean checkExclude(String path){
         List<String> excludePaths = authProperties.getExcludePaths();
         for(String str : excludePaths){

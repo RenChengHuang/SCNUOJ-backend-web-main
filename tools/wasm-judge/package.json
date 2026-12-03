@@ -1,0 +1,9 @@
+{
+  "name": "gzhuoj-wasm-judge",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@yowasp/clang": "22.0.0-git20695-13",
+    "wabt": "1.0.37"
+  }
+}

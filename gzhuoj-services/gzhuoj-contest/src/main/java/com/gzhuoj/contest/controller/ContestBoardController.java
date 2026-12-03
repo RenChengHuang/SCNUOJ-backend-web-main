@@ -24,7 +24,13 @@ public class ContestBoardController {
 
     @PostMapping("/show")
     public Result<List<ContestantPerformanceDTO>> boardViewWithLimit(@RequestBody BoardViewReq boardViewReq) {
-        return Results.success(contestBoardService.getContestBoard(boardViewReq.getContestNum()));
+        return Results.success(contestBoardService.getContestBoard(boardViewReq.getContestNum(), boardViewReq.isPractice()));
     }
-    // 该接口用于测试。
+    private final com.gzhuoj.contest.service.board.BoardEvents events;
+
+    @org.springframework.web.bind.annotation.GetMapping(value="/events", produces="text/event-stream")
+    public org.springframework.web.servlet.mvc.method.annotation.SseEmitter subscribe(@org.springframework.web.bind.annotation.RequestParam Integer contestNum) {
+        contestBoardService.getContestBoard(contestNum, false);
+        return events.open(contestNum);
+    }
 }

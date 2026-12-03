@@ -17,4 +17,5 @@ gzhuoj:
   auth:
     exclude-paths:
       - /api/gzhuoj-user/user/login
+      - /api/gzhuoj-user/user/register
       - /api/gzhuoj-contest/regular/contest/login

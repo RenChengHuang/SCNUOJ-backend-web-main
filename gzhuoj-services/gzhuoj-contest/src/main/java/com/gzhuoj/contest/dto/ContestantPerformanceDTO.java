@@ -24,6 +24,7 @@ public class ContestantPerformanceDTO {
     private Integer rank;
     private Integer passedProblemNum;
     private Integer penalty;
+    private Long runtimeMs;
     private Integer dirt;
 
     private List<PersonalProblemResults> problemResults;

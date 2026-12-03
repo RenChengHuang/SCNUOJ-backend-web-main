@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="gzhuoj-contest" type="JarApplication">
+    <option name="JAR_PATH" value="$PROJECT_DIR$/.idea/gzhuoj-runtime/gzhuoj-contest-1.0.0.jar" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <option name="ALTERNATIVE_JRE_PATH" value="D:/JDK/JDK17" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=dev --spring.config.additional-location=file:./.idea/gzhuoj-local.properties --spring.datasource.url=jdbc:mysql://127.0.0.1:3306/gzhuoj-contest?serverTimezone=Asia%2FShanghai&amp;characterEncoding=UTF-8&amp;allowPublicKeyRetrieval=true" />
+    <method v="2">
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="-N resources:copy-resources@stage-idea-jar -Didea.module=gzhuoj-services/gzhuoj-contest -Didea.jar=gzhuoj-contest-1.0.0.jar" />
+    </method>
+  </configuration>
+</component>

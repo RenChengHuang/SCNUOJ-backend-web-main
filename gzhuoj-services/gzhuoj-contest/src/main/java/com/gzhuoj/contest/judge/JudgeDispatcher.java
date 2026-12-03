@@ -43,7 +43,7 @@ public class JudgeDispatcher {
             boolean hasPush = stringRedisTemplate.opsForList().leftPush(RedisKey.CONTEST_JUDGE_QUEUE, submitId.toString()) != null;
             if (!hasPush) {
                 // 提交到评测队列失败，更新提交状态
-                updateWrapper.set(SubmitDO::getStatus, SubmissionStatus.STATUS_SUBMITTED_FAILED);
+                updateWrapper.set(SubmitDO::getStatus, SubmissionStatus.STATUS_SUBMITTED_FAILED.getCode());
                 submitMapper.update(submitDO, updateWrapper);
                 throw new ClientException(JUDGE_SUBMIT_ERROR);
             }
@@ -52,7 +52,7 @@ public class JudgeDispatcher {
         } catch (Exception ex) {
             log.error("提交ID: {} 的判题任务处理异常: {}", submitId, ex.getMessage(), ex);
             // 将提交状态设置为异常错误而不是直接错误
-            updateWrapper.set(SubmitDO::getStatus, SubmissionStatus.STATUS_SYSTEM_ERROR);
+            updateWrapper.set(SubmitDO::getStatus, SubmissionStatus.STATUS_SYSTEM_ERROR.getCode());
             submitMapper.update(null, updateWrapper);
         }
     }

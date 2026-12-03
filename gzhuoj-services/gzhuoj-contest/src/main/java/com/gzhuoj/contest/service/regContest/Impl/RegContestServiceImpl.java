@@ -59,6 +59,8 @@ import static org.gzhuoj.common.sdk.convention.errorcode.BaseErrorCode.*;
 @RequiredArgsConstructor
 @Slf4j
 public class RegContestServiceImpl implements RegContestService {
+    @org.springframework.beans.factory.annotation.Value("${gzhuoj.wasm.enabled:false}")
+    private boolean wasm;
     private final TeamMapper teamMapper;
     private final ContestService contestService;
     private final SubmitMapper submitMapper;
@@ -200,7 +202,9 @@ public class RegContestServiceImpl implements RegContestService {
     public RegContestLoginRespDTO login(RegContestLoginReqDTO requestParam, HttpServletResponse response) {
         LambdaQueryWrapper<TeamDO> queryWrapper = Wrappers.lambdaQuery(TeamDO.class)
                 .eq(TeamDO::getTeamAccount, requestParam.getTeamAccount());
+        if (requestParam.getTeamAccount() == null || requestParam.getTeamAccount().startsWith("@user:")) throw new ClientException("队伍账号无效");
         TeamDO teamDO = teamMapper.selectOne(queryWrapper);
+        if (teamDO == null || teamDO.getPassword() == null) throw new ClientException("队伍账号无效");
         ContestDO contestDO = contestService.getContestDO(teamDO.getContestNum());
         if(contestDO == null){
             throw new ClientException(CONTEST_NOT_FOUND_ERROR);
@@ -580,7 +584,7 @@ public class RegContestServiceImpl implements RegContestService {
     @Override
     public Options<String, Integer> getLanguageOptions(Integer contestNum) {
         long languageMask = getContestLanguageMask(contestNum);
-        List<Option<String, Integer>> languageOptions = Language.getLanguageOptionListByCode(languageMask);
+        List<Option<String, Integer>> languageOptions = Language.getLanguageOptionListByCode(wasm ? languageMask & 3 : languageMask);
         return new Options<>(languageOptions);
     }
 

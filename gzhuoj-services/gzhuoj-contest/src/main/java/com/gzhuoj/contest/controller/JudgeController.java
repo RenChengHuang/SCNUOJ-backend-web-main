@@ -23,9 +23,8 @@ public class JudgeController {
      * 提交代码 -- 链路起点
      */
     @PostMapping("/submit")
-    public Result<Void> submit(@RequestBody RegContestJudgeSubmitReqDTO requestParam){
-        judgeService.submit(requestParam);
-        return Results.success();
+    public Result<Integer> submit(@RequestBody RegContestJudgeSubmitReqDTO requestParam){
+        return Results.success(judgeService.submit(requestParam));
     }
 
     /**

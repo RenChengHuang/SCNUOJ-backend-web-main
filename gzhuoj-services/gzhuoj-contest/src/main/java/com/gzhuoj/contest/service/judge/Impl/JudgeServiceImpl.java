@@ -20,17 +20,20 @@ import java.util.Date;
 @Service
 @RequiredArgsConstructor
 public class JudgeServiceImpl implements JudgeService {
+    @org.springframework.beans.factory.annotation.Value("${gzhuoj.wasm.enabled:false}")
+    private boolean wasm;
+    private final com.gzhuoj.contest.service.board.BoardEvents events;
     private final JudgeValidator judgeValidator;
     private final PreCheckValidator preCheckValidator;
     private final JudgeDispatcher judgeDispatcher;
     private final SubmitMapper submitMapper;
     @Override
-    public void submit(RegContestJudgeSubmitReqDTO requestParam) {
+    public Integer submit(RegContestJudgeSubmitReqDTO requestParam) {
         // 先判断提交的代码是否符合规范
         judgeValidator.submitArgChecker(requestParam);
         SubmitDO submitDO = SubmitDO.builder()
                 .contestNum(requestParam.getContestNum())
-                .teamAccount(requestParam.getTeamAccount())
+                .judger(wasm ? "WASM" : "LOCAL")
                 .language(requestParam.getLanguage())
                 .codeSize(requestParam.getCode().getBytes().length)
                 // 进入pending状态
@@ -41,7 +44,9 @@ public class JudgeServiceImpl implements JudgeService {
         preCheckValidator.contestPreCheckAndSave(requestParam, submitDO);
 
         // 将submit放入到评测队列中待下一步处理
-        judgeDispatcher.sendTask(submitDO.getSubmitId(), submitDO.getProblemNum());
+        if (!wasm) judgeDispatcher.sendTask(submitDO.getSubmitId(), submitDO.getProblemNum());
+        events.changed(submitDO.getContestNum());
+        return submitDO.getSubmitId();
     }
 
     @Override

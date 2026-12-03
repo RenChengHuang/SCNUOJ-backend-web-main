@@ -9,5 +9,5 @@ import org.gzhuoj.common.sdk.convention.result.Result;
 import java.util.List;
 
 public interface ContestBoardService {
-    List<ContestantPerformanceDTO> getContestBoard(Integer contestNum);
+    List<ContestantPerformanceDTO> getContestBoard(Integer contestNum, boolean practice);
 }

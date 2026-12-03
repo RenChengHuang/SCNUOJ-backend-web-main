@@ -23,6 +23,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class SubmitServiceImpl extends ServiceImpl<SubmitMapper, SubmitDO> implements SubmitService {
     private final SubmitCodeMapper submitCodeMapper;
+    private final com.gzhuoj.contest.service.board.BoardEvents events;
     private final BoardUtil boardUtil;
 
     @Override
@@ -41,6 +42,10 @@ public class SubmitServiceImpl extends ServiceImpl<SubmitMapper, SubmitDO> imple
         // 更新数据库。
         int update = baseMapper.update(BeanUtil.toBean(requestParam, SubmitDO.class), updateWrapper);
 
+        if (update > 0) {
+            SubmitDO saved = getSubmitDO(requestParam.getSubmitId());
+            if (saved != null) events.changed(saved.getContestNum());
+        }
         // 防止redis 采用缓存降级策略
         try {
             // 维护榜单

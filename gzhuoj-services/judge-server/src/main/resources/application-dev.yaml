@@ -2,10 +2,14 @@ message: This is the development environment
 #  address: 0.0.0.0
 
 spring:
+  config:
+    import:
+      - "optional:file:../../.idea/gzhuoj-local.properties"
+      - "optional:file:./.idea/gzhuoj-local.properties"
   cloud:
     ## consul 服务端治理设置
     consul:
-      host: 47.113.150.187
+      host: 127.0.0.1
       port: 8500
       discovery:
         ## 注册到consul的服务名称
@@ -15,12 +19,12 @@ spring:
 #        prefer-ip-address: true # 使用容器的外部IP地址进行注册
   data:
     redis:
-      host: 47.113.150.187
+      host: 127.0.0.1
       port: 6379
   datasource:
     username: root
-    password: 3.14PAi#!
-    url: jdbc:mysql://47.113.150.187:3306/gzhuoj-contest?characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&serverTimezone=GMT%2B8
+    password: "${GZHUOJ_DB_PASSWORD:}"
+    url: jdbc:mysql://127.0.0.1:3306/gzhuoj-contest?characterEncoding=UTF-8&serverTimezone=Asia%2FShanghai&allowPublicKeyRetrieval=true
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       connection-test-query: select 1

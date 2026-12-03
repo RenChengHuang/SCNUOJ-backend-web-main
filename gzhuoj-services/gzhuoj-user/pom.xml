@@ -7,13 +7,17 @@
         <groupId>gzhuoj</groupId>
         <artifactId>gzhuoj-commons-parent</artifactId>
         <version>1.0-SNAPSHOT</version>
-        <relativePath/>
+        <relativePath>../../gzhuoj-commons-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>gzhuoj-user</artifactId>
     <version>1.0.0</version>
 
     <dependencies>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-crypto</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>gzhuoj</groupId>
@@ -36,6 +40,7 @@
                 </configuration>
                 <executions>
                     <execution>
+                        <id>repackage</id>
                         <goals>
                             <goal>repackage</goal><!--可以把依赖的包都打包到生成的Jar包中-->
                         </goals>

@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.gzhuoj.usr.config.JwtProperties;
 import com.gzhuoj.usr.dto.req.user.UserInfoUpdateReqDTO;
+import com.gzhuoj.usr.dto.req.user.RegisterRequest;
 import com.gzhuoj.usr.dto.req.user.UserLoginReqDTO;
 import com.gzhuoj.usr.dto.resp.user.UserInfoRespDTO;
 import com.gzhuoj.usr.dto.resp.user.UserInfoUpdateRespDTO;
@@ -24,6 +25,8 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
+import org.springframework.dao.DuplicateKeyException;
+import com.gzhuoj.usr.utils.UserPasswords;
 
 import static org.gzhuoj.common.sdk.convention.errorcode.BaseErrorCode.USER_ACCOUNT_VERIFY_ERROR;
 import static org.gzhuoj.common.sdk.convention.errorcode.BaseErrorCode.USER_PASSWORD_VERIFY_ERROR;
@@ -37,6 +40,23 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
     private final JwtProperties jwtProperties;
 
     @Override
+    public void register(RegisterRequest request) {
+        String account = StrUtil.trim(request.userAccount());
+        String name = StrUtil.trim(request.username());
+        if (account == null || !account.matches("[A-Za-z0-9_]{4,32}"))
+            throw new ClientException("账号需为 4 至 32 位字母、数字或下划线");
+        if (name == null || name.isBlank() || name.length() > 40)
+            throw new ClientException("昵称需为 1 至 40 个字符");
+        UserDO user = UserDO.builder().userAccount(account).username(name)
+                .password(UserPasswords.encode(request.password())).role(0).deleteFlag(0).build();
+        try {
+            baseMapper.insert(user);
+        } catch (DuplicateKeyException duplicate) {
+            throw new ClientException("该账号已被使用");
+        }
+    }
+
+    @Override
     public UserLoginRespDTO login(UserLoginReqDTO requestParam, HttpServletResponse response) {
         // TODO 覆盖更多的场景，用户名不存在。等等情形
         LambdaQueryWrapper<UserDO> queryWrapper = Wrappers.lambdaQuery(UserDO.class)
@@ -46,12 +66,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
         if (userDO == null) {
             throw new ClientException(USER_ACCOUNT_VERIFY_ERROR);
         }
-        if(!Objects.equals(userDO.getPassword(), requestParam.getPassword())){
+        if(!UserPasswords.matches(requestParam.getPassword(), userDO.getPassword())){
             throw new ClientException(USER_PASSWORD_VERIFY_ERROR);
 
         }
 
-        Integer role = userDO.getRole() == null ? 2 : userDO.getRole();
+        Integer role = userDO.getRole() == null ? 0 : userDO.getRole();
         String token = jwtTool.createToken(userDO.getUserAccount(), role, jwtProperties.getTokenTTL());
         response.addHeader("token", token);
         return new UserLoginRespDTO(userDO.getUserAccount(), userDO.getUsername());
@@ -69,7 +89,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
         if (StrUtil.isEmpty(requestParam.getPassword())) {
             throw new ClientException("密码不能为空");
         }
-        if (!Objects.equals(requestParam.getPassword(), userDO.getPassword())) {
+        if (!UserPasswords.matches(requestParam.getPassword(), userDO.getPassword())) {
             throw new ClientException("密码错误");
         }
 
@@ -80,7 +100,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
             if (!Objects.equals(requestParam.getNewPassword(), requestParam.getVerifyNewPassword())) {
                 throw new ClientException("两次密码不一致");
             }
-            userDO.setPassword(requestParam.getNewPassword());
+            userDO.setPassword(UserPasswords.encode(requestParam.getNewPassword()));
         }
         LambdaUpdateWrapper<UserDO> updateWrapper = Wrappers.lambdaUpdate(UserDO.class)
                 .eq(UserDO::getUserAccount, requestParam.getUserAccount())

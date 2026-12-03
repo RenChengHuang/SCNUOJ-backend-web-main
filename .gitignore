@@ -7,3 +7,5 @@
 /gzhuoj-services/gzhuoj-contest/target/
 /gzhuoj-services/gzhuoj-problem/target/
 /gzhuoj-services/gzhuoj-user/target/
+
+/tools/wasm-judge/node_modules/

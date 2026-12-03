@@ -1,6 +1,7 @@
 package com.gzhuoj.usr.controller;
 
 import com.gzhuoj.usr.dto.req.user.UserInfoUpdateReqDTO;
+import com.gzhuoj.usr.dto.req.user.RegisterRequest;
 import com.gzhuoj.usr.dto.req.user.UserLoginReqDTO;
 import com.gzhuoj.usr.dto.resp.user.UserInfoRespDTO;
 import com.gzhuoj.usr.dto.resp.user.UserInfoUpdateRespDTO;
@@ -17,6 +18,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/gzhuoj-user/user")
 public class UserController {
     private final UserService userService;
+
+    @PostMapping("/register")
+    public Result<Void> register(@RequestBody RegisterRequest request) {
+        userService.register(request);
+        return Results.success();
+    }
 
     @PostMapping("/login")
     public Result<UserLoginRespDTO> login(@RequestBody UserLoginReqDTO requestParam, HttpServletResponse response) {

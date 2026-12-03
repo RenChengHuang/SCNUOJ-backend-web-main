@@ -21,6 +21,7 @@ CREATE TABLE `contest`
     `password`       varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci          DEFAULT '' COMMENT '比赛密码',
     `attach`         varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '比赛描述附件',
     `topteam`        int                                                           NOT NULL DEFAULT '1' COMMENT '每个学校或组织显示排名最高的k支队r',
+    `medal_assign` varchar(255) DEFAULT NULL,
     `award_ratio`    varchar(255)                                                  NOT NULL DEFAULT '20015010' COMMENT '获奖比例',
     `frozen_minute`  int                                                           NOT NULL DEFAULT '-1' COMMENT '封榜分钟数',
     `frozen_after`   int                                                           NOT NULL DEFAULT '-1' COMMENT '结束后持续封榜分钟数',
@@ -52,6 +53,7 @@ CREATE TABLE `contest_description`
 (
     `contest_num`  int NOT NULL COMMENT '比赛编号',
     `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT '比赛描述',
+    `description_html` text,
     PRIMARY KEY (`contest_num`) USING BTREE
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4

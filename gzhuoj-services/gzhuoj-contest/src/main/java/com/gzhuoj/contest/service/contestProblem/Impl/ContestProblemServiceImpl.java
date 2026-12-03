@@ -249,7 +249,7 @@ public class ContestProblemServiceImpl extends ServiceImpl<ContestProblemMapper,
                 .eq(ContestProblemDO::getProblemLetterIndex, problemLetterIndex)
                 .eq(ContestProblemDO::getContestNum, contestNum);
         ContestProblemDO contestProblemDO = baseMapper.selectOne(queryWrapper);
-        if (contestProblemDO.getProblemNum() == null){
+        if (contestProblemDO == null || contestProblemDO.getProblemNum() == null){
             throw new ClientException(CONTEST_PROBLEM_MAP_NOT_EXISTED_ERROR);
         }
         return contestProblemDO.getProblemNum();

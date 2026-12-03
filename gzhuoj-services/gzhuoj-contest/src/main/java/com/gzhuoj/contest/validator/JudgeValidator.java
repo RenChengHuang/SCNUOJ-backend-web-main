@@ -30,7 +30,8 @@ public class JudgeValidator {
             throw new ClientException(SUBMISSION_LANGUAGE_NOT_SUPPORT);
         }
         //代码长度限制
-        if(requestParam.getCode().length() > 65535){
+        if (requestParam.getCode() == null || requestParam.getCode().isBlank()) throw new ClientException("请先填写源代码");
+        if(requestParam.getCode().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 65535){
             throw new ClientException(SUBMISSION_LENGTH_TOO_LONG);
         }
     }
