@@ -2,10 +2,10 @@
 **/target
 /.idea/
 /target/
-/gzhuoj-common/target/
-/gzhuoj-gateway/target/
-/gzhuoj-services/gzhuoj-contest/target/
-/gzhuoj-services/gzhuoj-problem/target/
-/gzhuoj-services/gzhuoj-user/target/
+/scnuoj-common/target/
+/scnuoj-gateway/target/
+/scnuoj-services/scnuoj-contest/target/
+/scnuoj-services/scnuoj-problem/target/
+/scnuoj-services/scnuoj-user/target/
 
 /tools/wasm-judge/node_modules/

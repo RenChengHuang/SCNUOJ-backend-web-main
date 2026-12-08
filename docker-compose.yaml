@@ -10,12 +10,12 @@ services:
       - CONSUL_BIND_INTERFACE=eth0
     command: agent -server -bootstrap -ui -client=0.0.0.0 -node=consul-server -bind=0.0.0.0 -testData-dir=/consul/testData
     networks:
-      gzhuoj-network:
+      scnuoj-network:
         ipv4_address: 172.20.0.2
 
   mysql:
     image: mysql:9.0.1
-    container_name: gzhuoj-mysql
+    container_name: scnuoj-mysql
     environment:
       MYSQL_ROOT_PASSWORD: 123456
       MYSQL_USER: user
@@ -28,7 +28,7 @@ services:
     healthcheck:
       test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p123456" ]
     networks:
-      gzhuoj-network:
+      scnuoj-network:
         ipv4_address: 172.20.0.3
 
   redis:
@@ -37,20 +37,20 @@ services:
     ports:
       - "6379:6379"
     networks:
-      gzhuoj-network:
+      scnuoj-network:
         ipv4_address: 172.20.0.4
 
-  gzhuoj-contest:
+  scnuoj-contest:
     build:
-      context: ./gzhuoj-services/gzhuoj-contest
+      context: ./scnuoj-services/scnuoj-contest
       dockerfile: Dockerfile
-    container_name: gzhuoj-contest-service
+    container_name: scnuoj-contest-service
     ports:
       - "8085:8085"
     volumes:
       - /root/home/testData:/w/testData
     environment:
-      - GZHUOJ_CONTEST_IP=${GZHUOJ_CONTEST_IP:-172.20.0.5}
+      - SCNUOJ_CONTEST_IP=${SCNUOJ_CONTEST_IP:-172.20.0.5}
       - CONSUL_BIND_INTERFACE=eth0
       - CONSUL_ADVERTISE_ADDR=172.20.0.5
     depends_on:
@@ -59,20 +59,20 @@ services:
       redis:
         condition: service_started
     networks:
-      gzhuoj-network:
+      scnuoj-network:
         ipv4_address: 172.20.0.5
 
-  gzhuoj-problem:
+  scnuoj-problem:
     build:
-      context: ./gzhuoj-services/gzhuoj-problem
+      context: ./scnuoj-services/scnuoj-problem
       dockerfile: Dockerfile
-    container_name: gzhuoj-problem-service
+    container_name: scnuoj-problem-service
     ports:
       - "8086:8086"
     volumes:
       - /root/home/testData:/w/testData
     environment:
-      - GZHUOJ_PROBLEM_IP=${GZHUOJ_PROBLEM_IP:-172.20.0.6}
+      - SCNUOJ_PROBLEM_IP=${SCNUOJ_PROBLEM_IP:-172.20.0.6}
       - CONSUL_BIND_INTERFACE=eth0
       - CONSUL_ADVERTISE_ADDR=172.20.0.6
     depends_on:
@@ -81,20 +81,20 @@ services:
       redis:
         condition: service_started
     networks:
-      gzhuoj-network:
+      scnuoj-network:
         ipv4_address: 172.20.0.6
 
-  gzhuoj-user:
+  scnuoj-user:
     build:
-      context: ./gzhuoj-services/gzhuoj-user
+      context: ./scnuoj-services/scnuoj-user
       dockerfile: Dockerfile
-    container_name: gzhuoj-user-service
+    container_name: scnuoj-user-service
     ports:
       - "8087:8087"
     volumes:
       - /root/home/testData:/w/testData
     environment:
-      - GZHUOJ_USER_IP=${GZHUOJ_USER_IP:-172.20.0.7}
+      - SCNUOJ_USER_IP=${SCNUOJ_USER_IP:-172.20.0.7}
       - CONSUL_BIND_INTERFACE=eth0
       - CONSUL_ADVERTISE_ADDR=172.20.0.7
     depends_on:
@@ -103,14 +103,14 @@ services:
       redis:
         condition: service_started
     networks:
-      gzhuoj-network:
+      scnuoj-network:
         ipv4_address: 172.20.0.7
 
   judge-server:
     build:
-      context: ./gzhuoj-services/judge-server
+      context: ./scnuoj-services/judge-server
       dockerfile: Dockerfile
-    container_name: gzhuoj-judge-service
+    container_name: scnuoj-judge-service
     ports:
       - "8088:8088"
     volumes:
@@ -125,14 +125,14 @@ services:
       redis:
         condition: service_started
     networks:
-      gzhuoj-network:
+      scnuoj-network:
         ipv4_address: 172.20.0.8
 
-  gzhuoj-gateway:
+  scnuoj-gateway:
     build:
-      context: ./gzhuoj-gateway
+      context: ./scnuoj-gateway
       dockerfile: Dockerfile
-    container_name: gzhuoj-gateway-service
+    container_name: scnuoj-gateway-service
     ports:
       - "8080:8080"
     environment:
@@ -144,14 +144,14 @@ services:
       redis:
         condition: service_started
     networks:
-      gzhuoj-network:
+      scnuoj-network:
         ipv4_address: 172.20.0.9
 
-  gzhuoj-judge:
+  scnuoj-judge:
     build:
       context: ./go-judge
       dockerfile: Dockerfile
-    image: gzhuoj-go-judge
+    image: scnuoj-go-judge
     container_name: go-judge
     privileged: true
     shm_size: '256m'
@@ -162,7 +162,7 @@ services:
     restart: always
 
 networks:
-  gzhuoj-network:
+  scnuoj-network:
     driver: bridge
     ipam:
       config:

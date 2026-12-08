@@ -1,0 +1,13 @@
+# JWT相关配置
+scnuoj:
+  jwt:
+    location: classpath:scnuoj.jks
+    alias: scnuoj
+    password: scnuoj
+    tokenTTL: 30m
+spring:
+  data:
+    redis:
+      host: 47.120.53.127
+      port: 6379
+      password: scnuoj

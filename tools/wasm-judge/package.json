@@ -1,5 +1,5 @@
 {
-  "name": "gzhuoj-wasm-judge",
+  "name": "scnuoj-wasm-judge",
   "private": true,
   "type": "module",
   "dependencies": {

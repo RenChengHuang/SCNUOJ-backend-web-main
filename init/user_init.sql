@@ -2,12 +2,12 @@
 SET NAMES 'utf8';
 
 -- 创建数据库，指定字符集和排序规则
-CREATE DATABASE IF NOT EXISTS `gzhuoj-user`
+CREATE DATABASE IF NOT EXISTS `scnuoj-user`
     DEFAULT CHARACTER SET utf8mb4
     DEFAULT COLLATE utf8mb4_unicode_ci;
 
 -- 使用刚创建的数据库
-USE `gzhuoj-user`;
+USE `scnuoj-user`;
 
 CREATE TABLE `user`
 (

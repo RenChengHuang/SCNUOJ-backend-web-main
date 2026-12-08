@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="SCNUOJ Local" type="CompoundRunConfigurationType">
+    <toRun name="scnuoj-user" type="JarApplication" />
+    <toRun name="scnuoj-problem" type="JarApplication" />
+    <toRun name="scnuoj-contest" type="JarApplication" />
+    <toRun name="judge-server" type="JarApplication" />
+    <toRun name="scnuoj-gateway" type="JarApplication" />
+    <method v="2" />
+  </configuration>
+</component>

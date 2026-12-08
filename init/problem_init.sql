@@ -3,13 +3,13 @@ SET NAMES 'utf8';
 
 -- 创建数据库，指定字符集和排序规则
 CREATE
-DATABASE IF NOT EXISTS `gzhuoj-problem`
+DATABASE IF NOT EXISTS `scnuoj-problem`
     DEFAULT CHARACTER SET utf8mb4
     DEFAULT COLLATE utf8mb4_unicode_ci;
 
 -- 使用刚创建的数据库
 USE
-`gzhuoj-problem`;
+`scnuoj-problem`;
 
 CREATE TABLE `problem`
 (
@@ -58,7 +58,7 @@ CREATE TABLE `test_example`
     `delete_flag`      tinyint DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `gzhuoj-problem`.problem_judge_resources
+CREATE TABLE `scnuoj-problem`.problem_judge_resources
 (
     problem_num   INTEGER      NOT NULL COMMENT 'problem 在题库中的序号',
     id           INTEGER auto_increment NOT NULL COMMENT '表内主键',

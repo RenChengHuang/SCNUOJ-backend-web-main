@@ -1,0 +1,21 @@
+spring:
+  main:
+    web-application-type: reactive
+  application:
+    name: scnuoj-gateway
+  profiles:
+    active: dev
+#    active: prd
+
+# JWT相关配置
+scnuoj:
+  jwt:
+    location: classpath:scnuoj.jks
+    alias:  scnuoj
+    password: scnuoj
+    tokenTTL: 30m
+  auth:
+    exclude-paths:
+      - /api/scnuoj-user/user/login
+      - /api/scnuoj-user/user/register
+      - /api/scnuoj-contest/regular/contest/login

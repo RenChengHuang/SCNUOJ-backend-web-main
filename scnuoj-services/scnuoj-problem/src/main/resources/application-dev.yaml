@@ -1,0 +1,41 @@
+message: This is the development environment
+server:
+  port: 8086
+#  address: 0.0.0.0
+
+spring:
+  config:
+    import:
+      - "optional:file:../../.idea/scnuoj-local.properties"
+      - "optional:file:./.idea/scnuoj-local.properties"
+  application:
+    name: scnuoj-problem-service
+
+  cloud:
+    ## consul 服务端治理设置
+    consul:
+      host: 127.0.0.1
+      port: 8500
+      discovery:
+        ## 注册到consul的服务名称
+        service-name: scnuoj-problem-service
+        heartbeat:
+          enabled: true
+        prefer-ip-address: true # 使用容器的外部IP地址进行注册
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+  ## 数据库配置
+  datasource:
+    username: root
+    password: "${SCNUOJ_DB_PASSWORD:}"
+    url: jdbc:mysql://127.0.0.1:3306/scnuoj-problem?characterEncoding=UTF-8&serverTimezone=Asia%2FShanghai&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-test-query: select 1
+      connection-timeout: 20000
+      idle-timeout: 300000
+      maximum-pool-size: 5
+      minimum-idle: 5
+

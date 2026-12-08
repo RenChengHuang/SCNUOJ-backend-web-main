@@ -67,7 +67,7 @@ async function compile({ code, language, memoryMb }) {
     .replace(/^(\s*)memory\.grow\s*$/gm, (_,indent)=>indent+'call '+symbol)
   const end = wat.lastIndexOf(')')
   wat = wat.slice(0,end) + `
-    (global $oj_denied (export "__gzhuoj_memory_denied") (mut i32) (i32.const 0))
+    (global $oj_denied (export "__scnuoj_memory_denied") (mut i32) (i32.const 0))
     (func ${symbol} (param i32) (result i32) (local i32)
       local.get 0 memory.grow local.tee 1 i32.const -1 i32.eq
       if i32.const 1 global.set $oj_denied unreachable end local.get 1)
@@ -119,7 +119,7 @@ async function execute({binary,input}) {
   const start=performance.now()
   let status=0
   try {instance.exports._start()} catch(err) {
-    status=overflow ? 5 : instance.exports.__gzhuoj_memory_denied.value ? 4 : exitCode===0 ? 0 : 6
+    status=overflow ? 5 : instance.exports.__scnuoj_memory_denied.value ? 4 : exitCode===0 ? 0 : 6
   }
   return {status,ms:Math.max(1,Math.ceil(performance.now()-start)),memory:instance.exports.memory.buffer.byteLength/1024,
     output:status===0 ? out.toString('utf8',0,outSize) : ''}

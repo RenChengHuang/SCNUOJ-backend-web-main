@@ -1,0 +1,15 @@
+package com.scnuoj.contest.service.judge;
+
+import com.scnuoj.contest.dto.req.Judge.RegContestJudgeSubmitReqDTO;
+import com.scnuoj.contest.model.entity.SubmitDO;
+
+public interface JudgeService {
+    Integer submit(RegContestJudgeSubmitReqDTO requestParam);
+
+    /**
+     * 根据submitId查询SubmitDO
+     * @param submitId 提交Id
+     * @return submit对象
+     */
+    SubmitDO getSubmitDO(Integer submitId);
+}

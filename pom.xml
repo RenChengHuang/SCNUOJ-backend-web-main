@@ -1,14 +1,14 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>gzhuoj</groupId>
-    <artifactId>gzhuoj-backend</artifactId>
+    <groupId>scnuoj</groupId>
+    <artifactId>scnuoj-backend</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
-        <module>gzhuoj-commons-parent</module>
-        <module>gzhuoj-sdk</module>
-        <module>gzhuoj-gateway</module>
-        <module>gzhuoj-services</module>
+        <module>scnuoj-commons-parent</module>
+        <module>scnuoj-sdk</module>
+        <module>scnuoj-gateway</module>
+        <module>scnuoj-services</module>
     </modules>
     <build>
         <plugins>
@@ -21,7 +21,7 @@
                     <execution>
                         <id>stage-idea-jar</id>
                         <configuration>
-                            <outputDirectory>${project.basedir}/.idea/gzhuoj-runtime</outputDirectory>
+                            <outputDirectory>${project.basedir}/.idea/scnuoj-runtime</outputDirectory>
                             <overwrite>true</overwrite>
                             <resources>
                                 <resource>
