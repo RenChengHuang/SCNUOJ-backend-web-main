@@ -25,7 +25,7 @@ git clone "$REPO_URL" SCNUOJ-backend-web-main
 
 以上为原项目部署流程，执行前请确认当前分支脚本及配置兼容性。启用 AI 功能需在服务端配置 Gemini API Key，自行提交key。
 
-**前端项目仓库**
+**前端项目仓库：** [SCNUOJ_vue-frontend-main](https://github.com/RenChengHuang/SCNUOJ_vue-frontend-main)
 
 ### 主要开发成员与贡献者
 
