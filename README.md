@@ -20,7 +20,7 @@
 项目仍在持续迭代中，暂未发布稳定版本。
 
 ```bash
-git clone "$REPO_URL" SCNUOJ-backend-web-main
+git clone https://github.com/RenChengHuang/SCNUOJ-backend-web-main
 ```
 
 以上为原项目部署流程，执行前请确认当前分支脚本及配置兼容性。启用 AI 功能需在服务端配置 Gemini API Key，自行提交key。
